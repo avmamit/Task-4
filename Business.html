@@ -1,0 +1,363 @@
+<!--
+README / Notes
+
+File: Local Business Responsive Website (single-file)
+Purpose: A complete, responsive, accessible website template for a local business (restaurant, shop, or service).
+Features included:
+- Responsive layout using CSS Grid and Flexbox
+- Mobile-first design, mobile-friendly navigation (hamburger menu)
+- Hero section, About, Services/Menu, Testimonials, Contact with map placeholder, Footer
+- Form validation and accessible labels
+- Deployment instructions for GitHub Pages and Netlify
+- Cross-browser & device testing checklist
+
+How to use:
+1. Save this file as index.html in a new repo or Netlify site.
+2. Replace placeholder images/text/logos with your own.
+3. Optional: add a real Google Maps iframe in the contact section.
+4. Deploy to GitHub Pages (branch: main or gh-pages) or drag-and-drop to Netlify.
+
+Deployment (short):
+- GitHub Pages: push the repo, go to repo Settings -> Pages -> Deploy from branch (main) -> root. Your site will be available at https://<username>.github.io/<repo>.
+- Netlify: create site -> import from GitHub or drag the folder -> set build command (none) -> publish.
+
+Testing checklist:
+- Resize browser to common widths: 360px (mobile), 412px, 768px (tablet), 1024px, 1366px, 1920px.
+- Test on Chrome, Firefox, Edge, Safari (macOS & iOS), and mobile browsers.
+- Accessibility: keyboard navigation, color contrast, aria attributes.
+- Performance: optimize images, enable gzip/ Brotli on server, lazy-load images.
+
+Customize colors, fonts, images, and copy to match the business's branding.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Business — Responsive Template</title>
+  <meta name="description" content="Responsive website template for a local restaurant, shop or service. Mobile-friendly, accessible and deploy-ready.">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    /* CSS Reset (minimal) */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;line-height:1.4;color:#111}
+    img{max-width:100%;display:block;height:auto}
+    a{text-decoration:none;color:inherit}
+
+    /* Theme variables */
+    :root{
+      --accent:#d65a31; /* primary accent */
+      --muted:#6b7280;
+      --bg:#fbfbfb;
+      --card:#ffffff;
+      --max-width:1100px;
+      --gap:1rem;
+    }
+
+    body{background:var(--bg);padding:1.25rem}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 1rem}
+
+    /* Header / Nav */
+    header{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));backdrop-filter: blur(4px);position:sticky;top:0;z-index:40;border-radius:8px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 0}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#f08b5a);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav ul{display:flex;gap:1.25rem;align-items:center;list-style:none;margin:0}
+    .cta{padding:.45rem .8rem;border-radius:8px;background:var(--accent);color:white;font-weight:600}
+
+    /* Mobile nav toggle */
+    .nav-toggle{display:none;background:none;border:0;padding:.4rem;border-radius:8px}
+    .nav-toggle:focus{outline:2px solid #0003}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center;padding:2rem 0}
+    .hero-card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:0 10px 20px rgba(10,10,10,0.05)}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+
+    /* Services / Menu grid (CSS Grid for complex layout) */
+    .services{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;margin-top:1rem}
+    .service-item{background:var(--card);padding:1rem;border-radius:10px;box-shadow:0 6px 16px rgba(12,12,12,0.04)}
+
+    /* Testimonials + Contact */
+    .two-col{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+
+    /* Footer */
+    footer{margin-top:2rem;padding:1rem;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);}
+
+    /* Utilities */
+    h1,h2,h3{margin:0 0 .5rem}
+    p{margin:0 0 1rem}
+    .muted{color:var(--muted)}
+
+    /* Responsive adjustments */
+    @media(min-width:640px){
+      .hero-grid{grid-template-columns:1fr 420px;align-items:center}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr 360px}
+    }
+    @media(min-width:1024px){
+      .services{grid-template-columns:repeat(3,1fr)}
+      .hero{padding:3rem 0}
+    }
+
+    /* Mobile-specific nav menu (hidden on desktop) */
+    .mobile-menu{display:none}
+    @media(max-width:780px){
+      nav ul{display:none}
+      .nav-toggle{display:inline-flex}
+      .mobile-menu{display:block;background:var(--card);position:absolute;left:1rem;right:1rem;top:74px;padding:1rem;border-radius:10px;box-shadow:0 12px 30px rgba(10,10,10,0.08)}
+    }
+
+    /* Form styles */
+    .form-row{display:flex;flex-direction:column;gap:.5rem}
+    input,textarea,select{padding:.6rem .8rem;border-radius:8px;border:1px solid #e6e7eb;background:white}
+    .btn{display:inline-block;padding:.6rem .9rem;border-radius:8px;border:0;font-weight:600}
+
+    /* small screens spacing fix */
+    @media(max-width:420px){body{padding:.75rem}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header role="banner">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden>LB</div>
+          <div>
+            <div style="font-weight:700">Local Business</div>
+            <div class="muted" style="font-size:.85rem">Restaurant • Shop • Service</div>
+          </div>
+        </div>
+
+        <nav role="navigation" aria-label="Main Navigation">
+          <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+            <!-- simple hamburger -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+
+          <ul class="desktop-menu" role="menubar">
+            <li role="none"><a role="menuitem" href="#about">About</a></li>
+            <li role="none"><a role="menuitem" href="#services">Services</a></li>
+            <li role="none"><a role="menuitem" href="#testimonials">Testimonials</a></li>
+            <li role="none"><a role="menuitem" href="#contact">Contact</a></li>
+            <li role="none"><a class="cta" href="#booking">Book Now</a></li>
+          </ul>
+
+          <!-- Mobile Menu (will be toggled) -->
+          <div id="mobileMenu" class="mobile-menu" hidden>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.65rem">
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a class="cta" href="#booking">Book Now</a></li>
+            </ul>
+          </div>
+
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <h1>Welcome to Local Business</h1>
+            <p class="muted">A friendly neighborhood spot for great food, quality products, and reliable services. Open daily from 9:00 AM — 9:00 PM.</p>
+            <div style="display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap">
+              <a href="#menu" class="btn" style="background:transparent;border:1px solid var(--accent);color:var(--accent);">See Menu</a>
+              <a href="#contact" class="btn" style="background:var(--accent);color:white">Get Directions</a>
+            </div>
+
+            <div style="margin-top:1.15rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem">
+              <div style="background:#fff;padding:.6rem;border-radius:8px;display:flex;flex-direction:column"><strong>Free Wi-Fi</strong><span class="muted">Stay connected</span></div>
+              <div style="background:#fff;padding:.6rem;border-radius:8px;display:flex;flex-direction:column"><strong>Outdoor Seating</strong><span class="muted">Weather permitting</span></div>
+            </div>
+          </div>
+
+          <aside style="border-radius:12px;overflow:hidden;"> 
+            <img src="https://plus.unsplash.com/premium_photo-1673108852141-e8c3c22a4a22?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Zm9vZHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600" alt="Delicious food on table" style="height:100%;width:100%;object-fit:cover;min-height:220px">
+          </aside>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" style="margin-top:1rem">
+        <div class="hero-card">
+          <h2>About Us</h2>
+          <p class="muted">We are a family-owned local business dedicated to quality and community. Whether you're here for a quick coffee, to shop for handcrafted goods, or book a service appointment—you're in good hands.</p>
+        </div>
+      </section>
+
+      <!-- Services / Menu using CSS Grid -->
+      <section id="services" style="margin-top:1rem">
+        <h2>Services & Menu</h2>
+        <div class="services">
+          <article class="service-item">
+            <h3>Dining & Takeaway</h3>
+            <p class="muted">Homestyle meals made fresh. Try our chef's special today.</p>
+            <ul class="muted" style="padding-left:1rem;margin-top:.5rem">
+              <li>Breakfast — 8:30 AM</li>
+              <li>Lunch — 12:00 PM</li>
+              <li>Dinner — 6:00 PM</li>
+            </ul>
+          </article>
+
+          <article class="service-item">
+            <h3>Local Shop</h3>
+            <p class="muted">Handmade crafts, groceries, and seasonal products.</p>
+            <p class="muted">Open weekdays and weekends.</p>
+          </article>
+
+          <article class="service-item">
+            <h3>Repairs & Services</h3>
+            <p class="muted">Quick and reliable service for small appliances and devices.</p>
+            <p class="muted">Walk-ins welcome; appointments recommended.</p>
+          </article>
+
+          <article class="service-item">
+            <h3>Private Events</h3>
+            <p class="muted">Host small gatherings or workshops — catering available.</p>
+          </article>
+
+          <article class="service-item">
+            <h3>Delivery</h3>
+            <p class="muted">Local delivery available for orders over a minimum amount.</p>
+          </article>
+
+          <article class="service-item">
+            <h3>Gift Cards</h3>
+            <p class="muted">Perfect for friends and family — available in-store.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Testimonials and Contact (two-column on larger screens) -->
+      <section style="margin-top:1rem">
+        <div class="two-col">
+          <div class="hero-card">
+            <h2 id="testimonials">Testimonials</h2>
+            <blockquote style="margin:0 0 1rem">"Amazing food and friendly staff — a real neighborhood gem!" <footer class="muted">— Satisfied Customer</footer></blockquote>
+            <blockquote style="margin:0 0 1rem">"Quick service and great value. Highly recommend their delivery." <footer class="muted">— Another Customer</footer></blockquote>
+          </div>
+
+          <aside class="hero-card">
+            <h3>Contact & Hours</h3>
+            <p class="muted">123 Main Street, YourTown — (555) 555-0123</p>
+            <p class="muted">Open: Mon–Sun 9:00 AM – 9:00 PM</p>
+            <div style="margin-top:1rem">
+              <a class="btn" href="tel:+15555550123" style="background:transparent;border:1px solid #111">Call Now</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section id="contact" style="margin-top:1rem">
+        <div class="hero-card">
+          <h2>Get in touch</h2>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name">
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+            </div>
+            <div style="margin-top:.6rem;display:flex;gap:.6rem;flex-wrap:wrap">
+              <button type="submit" class="btn" style="background:var(--accent);color:white">Send Message</button>
+              <button type="reset" class="btn" style="background:transparent;border:1px solid #ccc">Reset</button>
+            </div>
+            <p id="formMessage" class="muted" style="margin-top:.6rem"></p>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;flex-direction:column;gap:.5rem;align-items:center">
+        <div class="muted">© <span id="year"></span> Local Business — All rights reserved</div>
+        <div class="muted">Built with a responsive, mobile-first layout. Deploy on GitHub Pages or Netlify.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // small JS for mobile menu toggle and form handling
+    (function(){
+      const navToggle = document.getElementById('navToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      navToggle.addEventListener('click',()=>{
+        const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!isOpen));
+        if(isOpen){
+          mobileMenu.hidden = true;navToggle.setAttribute('aria-label','Open menu')
+        } else { mobileMenu.hidden = false;navToggle.setAttribute('aria-label','Close menu') }
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e)=>{
+        if(!mobileMenu.contains(e.target) && !navToggle.contains(e.target)){
+          mobileMenu.hidden = true;navToggle.setAttribute('aria-expanded','false');navToggle.setAttribute('aria-label','Open menu')
+        }
+      });
+
+      // Form validation/submit (demo only)
+      const form = document.getElementById('contactForm');
+      const formMessage = document.getElementById('formMessage');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        if(!form.checkValidity()){
+          formMessage.textContent = 'Please fill out all fields correctly.';return;
+        }
+        // demo: pretend to send and reset
+        formMessage.textContent = 'Thanks! Your message was sent.';
+        form.reset();
+      });
+
+      // set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Accessibility: allow Esc to close mobile menu
+      document.addEventListener('keydown',(e)=>{if(e.key==='Escape'){mobileMenu.hidden=true;navToggle.setAttribute('aria-expanded','false');}}
+      )
+    })();
+  </script>
+
+  <!--
+  Deployment & Testing Notes (visible to developer in source):
+
+  1) GitHub Pages
+     - Create a repository and push this file as index.html on the main branch.
+     - In repo settings -> Pages -> Source: Select branch 'main' and folder '/ (root)'.
+     - Wait a few minutes; site will be published at https://<username>.github.io/<repo>/
+
+  2) Netlify
+     - Drag-and-drop the folder containing index.html to Netlify Sites (no build command needed).
+     - Or 'New site from Git' -> connect your repo -> publish.
+
+  3) Cross-browser testing checklist
+     - Check Chrome, Firefox, Edge, Safari (mac & iOS), Samsung Internet.
+     - Test keyboard navigation: Tab through links, buttons; use contrast checker tools.
+     - Use responsive devtools to test common device widths (360, 412, 768, 1024, 1366).
+
+  4) Performance & SEO (recommendations)
+     - Replace the large Unsplash image with optimized versions and use srcset for responsive images.
+     - Add meta tags (og:title, og:description, twitter cards) for sharing.
+     - Implement caching and compression on your hosting.
+
+  5) Next steps & enhancements
+     - Add a CMS (Netlify CMS, Contentful, or Firebase) for dynamic menus and testimonials.
+     - Add analytics (Google Analytics / Plausible) and contact form backend email handling.
+  -->
+</body>
+</html>
